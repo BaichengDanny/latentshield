@@ -1,5 +1,8 @@
-/* Add release URLs here; all three resources remain visible while links are pending. */
-const projectLinks = { paper: "", code: "", huggingface: "" };
+const projectLinks = {
+  paper: "https://arxiv.org/pdf/2612.12681",
+  code: "https://github.com/umd-huang-lab/LatentShield",
+  huggingface: "https://huggingface.co/collections/furonghuang-lab/latentshield",
+};
 const resources = [
   { key: "paper", label: "Paper", icon: "paper" },
   { key: "code", label: "Code", icon: "code" },
