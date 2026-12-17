@@ -1,5 +1,7 @@
 # LatentShield project homepage
 
+Accepted at ICLR 2027.
+
 [Website](https://baichengdanny.github.io/latentshield/) · [Preprint](https://arxiv.org/abs/2612.12681) · [Models and datasets](https://huggingface.co/collections/furonghuang-lab/latentshield)
 
 ## Preview

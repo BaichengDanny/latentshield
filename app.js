@@ -5,6 +5,15 @@ const all = (selector) => [...document.querySelectorAll(selector)];
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
 
 function setupNavigation() {
+  // HTML Preview rewrites even external fragment links to the preview itself.
+  // Keep the seven section and table references pointed at the paper.
+  if (location.hostname === "htmlpreview.github.io") {
+    const paper = $("#paper-link").href;
+    for (const link of all("details a.text-link")) {
+      if (link.hash) link.href = paper + link.hash;
+    }
+  }
+
   const toggle = $(".menu-toggle");
   const nav = $("#navigation");
   const small = matchMedia("(max-width: 49rem)");

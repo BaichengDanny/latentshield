@@ -342,34 +342,22 @@ nav [aria-current]:after {
   color: var(--muted);
   line-height: 1.4;
 }
-.meta a:after {
-  content: "";
-  position: absolute;
-  inset: -0.5rem 0;
-}
-.meta a {
-  position: relative;
+.venue {
   padding: 0.35rem 0.72rem;
   border-radius: 2rem;
   background: var(--mint);
+  color: var(--accent);
   font-weight: 660;
   font-size: 0.88rem;
-  text-decoration: none;
 }
-.meta a:hover {
-  text-decoration: underline;
-}
-.meta time {
+.meta a {
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  min-height: 2.75rem;
+  color: var(--muted);
 }
-.meta time:before {
-  content: "";
-  width: 0.25rem;
-  height: 0.25rem;
-  background: #6a837e;
-  border-radius: 50%;
+.meta a:hover {
+  color: var(--accent);
 }
 h1 {
   font-size: clamp(4rem, 7.15vw, 6.3rem);
@@ -1241,12 +1229,9 @@ footer a:not(.brand):hover {
   }
   .meta {
     font-size: 0.85rem;
-    gap: 0.75rem;
+    gap: 0.1rem 0.75rem;
   }
-  .meta time {
-    gap: 0.75rem;
-  }
-  .meta a {
+  .venue {
     font-size: 0.82rem;
   }
   h1 {
