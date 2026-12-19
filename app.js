@@ -8,7 +8,7 @@ function setupNavigation() {
   // HTML Preview rewrites even external fragment links to the preview itself.
   // Keep the seven section and table references pointed at the paper.
   if (location.hostname === "htmlpreview.github.io") {
-    const paper = $("#paper-link").href;
+    const paper = "https://arxiv.org/html/2612.12681v1";
     for (const link of all("details a.text-link")) {
       if (link.hash) link.href = paper + link.hash;
     }
@@ -127,7 +127,7 @@ function setupWalkthrough() {
       step++;
       showStep();
       if (step === steps.length - 1) pause();
-    }, 5500);
+    }, 3000);
   }
   riskButtons.forEach((choice) =>
     choice.addEventListener("click", () => {
