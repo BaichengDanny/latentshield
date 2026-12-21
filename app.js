@@ -6,7 +6,7 @@ const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#${name}
 
 function setupNavigation() {
   // HTML Preview rewrites even external fragment links to the preview itself.
-  // Keep the seven section and table references pointed at the paper.
+  // Keep the six section and table references pointed at the paper.
   if (location.hostname === "htmlpreview.github.io") {
     const paper = "https://arxiv.org/html/2612.12681v1";
     for (const link of all("details a.text-link")) {
@@ -324,7 +324,7 @@ function setupTopologies() {
   table(
     $("#topology-table"),
     "Mean failure rate on Qwen3-4B, with the same p10 setting for every team. Lower is better.",
-    ["Layout", "LatentMAS", "LatentShield"],
+    ["Topology", "LatentMAS", "LatentShield"],
     Object.values(topologies).map(({ name, base, ours }) => [name, pct(base), pct(ours)]),
   );
 }
@@ -369,7 +369,26 @@ function setupCitation() {
   });
 }
 
+// Figures marked data-zoom open full size over the page. Without JS (or <dialog>),
+// the link still opens the image file directly.
+function setupLightbox() {
+  const box = $(".lightbox");
+  if (!box?.showModal) return;
+  const img = box.querySelector("img");
+  for (const link of all("a[data-zoom]")) {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      img.src = link.href;
+      img.alt = link.querySelector("img").alt;
+      box.showModal();
+    });
+  }
+  // Any click closes it: the image, the backdrop or the button. Esc works natively.
+  box.addEventListener("click", () => box.close());
+}
+
 setupNavigation();
+setupLightbox();
 setupCitation();
 setupWalkthrough();
 setupResults();
