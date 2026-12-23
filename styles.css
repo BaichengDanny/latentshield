@@ -12,6 +12,7 @@
 }
 :root {
   --title-font: "Besley", Georgia, serif;
+  --title-size: clamp(4rem, 7.15vw, 6.3rem);
   --ink: #102432;
   --text: #394e5c;
   --muted: #4a616a;
@@ -349,6 +350,12 @@ nav [aria-current]:after {
 .institutions {
   grid-column: 1 / -1;
 }
+.hero .meta {
+  grid-area: 1 / 1;
+}
+.hero h1 {
+  grid-area: 2 / 1;
+}
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -377,7 +384,7 @@ nav [aria-current]:after {
   color: var(--accent);
 }
 h1 {
-  font-size: clamp(4rem, 7.15vw, 6.3rem);
+  font-size: var(--title-size);
   line-height: 1.02;
   letter-spacing: -0.035em;
   font-family: var(--title-font);
@@ -438,11 +445,11 @@ h1 span {
   padding-block: 0.22rem;
 }
 .hero-art {
-  grid-area: 1 / 2 / 3 / 3;
-  justify-self: end;
+  grid-area: 1 / 1 / 3 / -1;
+  justify-self: center;
   width: clamp(8rem, 13vw, 10.5rem);
-  /* Offsets the blank edge inside the SVG so the shield meets the right margin. */
-  transform: translateX(7.7%);
+  /* Half the title's width (about 6.2em) centers the icon in the space beside it. */
+  transform: translateX(calc(var(--title-size) * 3.1));
 }
 .highlights {
   background: #eef8f5;
