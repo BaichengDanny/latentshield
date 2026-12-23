@@ -276,8 +276,9 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.52rem;
-  letter-spacing: -0.046em;
-  font-weight: 740;
+  letter-spacing: -0.025em;
+  font-family: var(--title-font);
+  font-weight: 600;
   font-size: 1.4rem;
   color: var(--ink);
   min-height: 44px;
@@ -1628,6 +1629,12 @@ footer a:not(.brand):hover {
   }
 }
 @media (max-width: 23rem) {
+  .masthead .brand {
+    font-size: 1rem;
+  }
+  .masthead .brand img {
+    width: 1.5rem;
+  }
   .menu-toggle {
     font-size: 0;
     gap: 0;
