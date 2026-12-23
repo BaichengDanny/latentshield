@@ -1163,6 +1163,14 @@ tr.ours {
   font-weight: 560;
   line-height: 1.5;
 }
+.authors a {
+  color: inherit;
+  text-decoration-color: #b6c7ca;
+}
+.authors a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
 sup {
   color: var(--accent);
   font-size: 0.75em;
