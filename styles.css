@@ -4,7 +4,14 @@
   font-weight: 100 1000;
   font-display: swap;
 }
+@font-face {
+  font-family: "Besley";
+  src: url("assets/fonts/besley-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
 :root {
+  --title-font: "Besley", Georgia, serif;
   --ink: #102432;
   --text: #394e5c;
   --muted: #4a616a;
@@ -371,18 +378,25 @@ nav [aria-current]:after {
 h1 {
   font-size: clamp(4rem, 7.15vw, 6.3rem);
   line-height: 1.02;
-  letter-spacing: -0.047em;
-  font-weight: 680;
-  margin: 1.25rem 0 1rem -0.055em;
+  letter-spacing: -0.035em;
+  font-family: var(--title-font);
+  font-weight: 600;
+  margin: 1.25rem 0 1rem -0.03em;
+  white-space: nowrap;
+}
+/* Only small screens may break the name in two. */
+h1 wbr {
+  display: none;
 }
 h1 span {
   color: var(--accent);
 }
 .subtitle {
-  font-size: clamp(1.42rem, 2.18vw, 1.875rem);
+  font-size: clamp(1.42rem, 2.18vw, 1.78rem);
   line-height: 1.27;
-  letter-spacing: -0.033em;
-  font-weight: 560;
+  letter-spacing: -0.02em;
+  font-family: var(--title-font);
+  font-weight: 600;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -396,6 +410,10 @@ h1 span {
   line-height: 1.54;
   max-width: 36em;
 }
+/* Beside the summary, the buttons sit slightly above its center line. */
+.hero .actions {
+  transform: translateY(-1.75rem);
+}
 .hug {
   font-size: 1.26rem;
   line-height: 1;
@@ -403,16 +421,19 @@ h1 span {
 .institutions {
   display: flex;
   align-items: center;
-  gap: clamp(0.8rem, 1.5vw, 1.55rem);
+  justify-content: center;
+  --logo-gap: clamp(1rem, 3.2vw, 2.9rem);
+  gap: var(--logo-gap);
   margin-top: 2.25rem;
 }
 .institutions img {
-  width: min(42%, 10.9rem);
+  width: min(42%, 14rem);
 }
 .institutions img + img {
-  width: min(45%, 10.3rem);
+  /* Includes the padding after the divider. */
+  width: min(50%, 13.2rem + var(--logo-gap));
   border-left: 1px solid #b6c8c8;
-  padding-left: clamp(0.8rem, 1.5vw, 1.55rem);
+  padding-left: var(--logo-gap);
   padding-block: 0.22rem;
 }
 .hero-art {
@@ -1253,6 +1274,7 @@ footer a:not(.brand):hover {
   .summary,
   .hero .actions {
     grid-column: 1 / -1;
+    transform: none;
   }
   .teams {
     grid-template-columns: 1fr;
@@ -1401,8 +1423,12 @@ footer a:not(.brand):hover {
   }
   h1 {
     max-width: 100%;
+    white-space: normal;
     font-size: clamp(2.5rem, 13.6vw, 5.1rem);
     margin: 1.1rem 0 0.85rem;
+  }
+  h1 wbr {
+    display: inline;
   }
   .subtitle {
     font-size: clamp(1.22rem, 4.65vw, 1.65rem);
@@ -1418,7 +1444,7 @@ footer a:not(.brand):hover {
   }
   .institutions {
     margin-top: 1.6rem;
-    width: min(100%, 23rem);
+    width: min(100%, 27rem);
   }
   .hero-art {
     order: -1;
