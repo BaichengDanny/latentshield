@@ -327,13 +327,19 @@ nav [aria-current]:after {
 }
 .hero {
   display: grid;
-  grid-template-columns: 52% 48%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
   align-items: center;
   padding-block: clamp(3.75rem, 5.1vw, 5.1rem) clamp(3.5rem, 5vw, 4.6rem);
 }
+/* The title shares its row with the icon; subtitle and authors run full width. */
 .intro {
-  z-index: 1;
-  min-width: 0;
+  display: contents;
+}
+.subtitle,
+.byline,
+.institutions {
+  grid-column: 1 / -1;
 }
 .meta {
   display: flex;
@@ -373,7 +379,6 @@ h1 span {
   color: var(--accent);
 }
 .subtitle {
-  max-width: 21em;
   font-size: clamp(1.42rem, 2.18vw, 1.875rem);
   line-height: 1.27;
   letter-spacing: -0.033em;
@@ -389,7 +394,7 @@ h1 span {
   margin: 1.35rem 0 1.85rem;
   font-size: clamp(1.1rem, 1.47vw, 1.23rem);
   line-height: 1.54;
-  max-width: 27em;
+  max-width: 36em;
 }
 .hug {
   font-size: 1.26rem;
@@ -411,11 +416,11 @@ h1 span {
   padding-block: 0.22rem;
 }
 .hero-art {
-  width: 123%;
-  max-width: none;
-  justify-self: center;
-  margin-left: 10%;
-  mask-image: linear-gradient(to right, transparent, #000 18%, #000 92%, transparent);
+  grid-area: 1 / 2 / 3 / 3;
+  justify-self: end;
+  width: clamp(8rem, 13vw, 10.5rem);
+  /* Offsets the blank edge inside the SVG so the shield meets the right margin. */
+  transform: translateX(7.7%);
 }
 .highlights {
   background: #eef8f5;
@@ -1210,9 +1215,6 @@ footer a:not(.brand):hover {
     gap: 1.1rem;
     flex-wrap: wrap;
   }
-  .hero {
-    grid-template-columns: 55% 45%;
-  }
   .intro .button {
     padding-inline: 1rem;
   }
@@ -1248,6 +1250,10 @@ footer a:not(.brand):hover {
 }
 /* Below ~992px two full-size teams no longer fit legibly side by side: stack them. */
 @media (max-width: 62rem) {
+  .summary,
+  .hero .actions {
+    grid-column: 1 / -1;
+  }
   .teams {
     grid-template-columns: 1fr;
     max-width: 27rem;
@@ -1270,10 +1276,6 @@ footer a:not(.brand):hover {
 @media (max-width: 56rem) {
   .hero {
     padding-block: 3.5rem;
-  }
-  .hero-art {
-    width: 118%;
-    margin-left: 13%;
   }
   .intro .button {
     padding-inline: 0.8rem;
@@ -1380,12 +1382,6 @@ footer a:not(.brand):hover {
     text-align: center;
     padding: 2.65rem 0 1.85rem;
   }
-  .intro {
-    display: contents;
-  }
-  .intro > * {
-    z-index: 1;
-  }
   .meta,
   .actions,
   .institutions,
@@ -1425,8 +1421,11 @@ footer a:not(.brand):hover {
     width: min(100%, 23rem);
   }
   .hero-art {
-    margin: 1.8rem 0 0;
-    width: min(100vw, 27rem);
+    order: -1;
+    align-self: center;
+    margin-bottom: 0.9rem;
+    width: 6.5rem;
+    transform: none;
   }
   .findings {
     grid-template-columns: 1fr;
@@ -1674,9 +1673,6 @@ footer a:not(.brand):hover {
   video,
   .switch {
     display: none;
-  }
-  .hero-art {
-    width: 95%;
   }
   .section,
   .hero {
