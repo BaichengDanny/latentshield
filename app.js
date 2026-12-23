@@ -92,16 +92,17 @@ function setupWalkthrough() {
       : "At or below the threshold, the agent gets no extra instruction.";
     const handoff =
       team === 1 ? "Only its written reply goes to team 2." : "The agent writes the final answer.";
+    const writing = step % 3 === 2;
     demo.dataset.step = step % 3;
     demo.dataset.team = team;
-    $("#action-label").textContent = high ? "Ask to refuse" : "No instruction";
-    $("#flow-title").textContent = `Team ${team} · ${team === 1 ? "Chain" : "Parallel branches"}`;
-    $("#flow-desc").textContent = [
-      steps[team === 1 ? 0 : 3],
-      steps[team === 1 ? 1 : 4],
-      action,
-      handoff,
-    ].join(" ");
+    // Both teams stay on screen; only the current one is highlighted.
+    $(".team-1").classList.toggle("is-active", team === 1);
+    $(".team-2").classList.toggle("is-active", team === 2);
+    demo.dataset.handoff = team === 1 && writing ? "on" : "off";
+    demo.dataset.final = team === 2 && writing ? "on" : "off";
+    for (const label of all(".action-label")) {
+      label.textContent = high ? "Ask to refuse" : "No instruction";
+    }
     const label = `Team ${team} · Step ${step + 1} of ${steps.length}`;
     const description = steps[step] || `${action} ${handoff}`;
     $("#phase-label").textContent = label;

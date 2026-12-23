@@ -470,7 +470,6 @@ h1 span {
 }
 
 /* Walkthrough */
-.method-grid,
 .transfer-grid,
 .films,
 .explanation {
@@ -479,21 +478,31 @@ h1 span {
   gap: clamp(2rem, 6vw, 6rem);
   align-items: center;
 }
-.method-grid,
-.transfer-grid {
+.method-intro,
+.transfer-grid,
+#demo {
   margin-bottom: 2.5rem;
 }
+/* The three steps sit in a row below the full-width walkthrough. */
 .steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
   padding: 0;
   list-style: none;
-  margin-top: 1.85rem;
+  margin: 0 0 2.5rem;
+}
+.method-intro .lead {
+  max-width: none;
+  /* Shrinks a little on mid-size windows so the question stays on one line. */
+  font-size: clamp(1rem, 1.55vw, 1.18rem);
 }
 .steps li {
   position: relative;
   padding-left: 3.05rem;
 }
 .steps li + li {
-  margin-top: 1.6rem;
+  margin-top: 0;
 }
 .step-number {
   display: grid;
@@ -510,6 +519,7 @@ h1 span {
   background: var(--mint);
 }
 .steps li:not(:last-child):after {
+  display: none;
   content: "";
   position: absolute;
   top: 2.35rem;
@@ -610,32 +620,119 @@ h1 span {
   stroke-width: 1.4;
   stroke-dasharray: 4 5;
 }
-#action-label {
+.action-label {
   fill: var(--dark);
 }
-[data-team="1"] .parallel,
-[data-team="2"] .chain,
 [data-risk="low"] .instruction {
   display: none;
 }
-[data-step="0"] .share use,
-[data-step="2"] .intervene use {
+
+/* Two teams side by side. Column widths equal each SVG's viewBox width, so all four
+   drawings share one scale and their arrows line up across columns. */
+.teams {
+  display: grid;
+  grid-template-columns: 480fr 120fr 480fr 100fr;
+  align-items: start;
+}
+.drawing .teams svg {
+  max-width: none;
+  margin: 0;
+}
+.handoff-v,
+.final-v {
+  display: none;
+}
+.team-outline {
+  fill: #ffffff99;
+  stroke: #c7dbd7;
+  stroke-width: 1.5;
+}
+.drawing .team-label {
+  text-anchor: start;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  fill: var(--accent);
+}
+.message {
+  fill: none;
+  stroke: #b86a1f;
+  stroke-width: 2;
+  marker-end: url(#message-tip);
+}
+.pill {
+  fill: #fff4e8;
+  stroke: #e3b98f;
+}
+.drawing .pill-text {
+  fill: #8a4b0f;
+  font-size: 14px;
+}
+.drawing :is(.handoff-v, .final-v) .pill-text {
+  font-size: 17px;
+}
+.team,
+.handoff,
+.handoff-v,
+.final,
+.final-v {
+  transition: opacity 0.3s;
+}
+.team:not(.is-active),
+#demo:not([data-handoff="on"]) :is(.handoff, .handoff-v),
+#demo:not([data-final="on"]) :is(.final, .final-v) {
+  opacity: 0.55;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.6rem;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.swatch {
+  width: 1.6rem;
+  border-top: 2px solid #526683;
+}
+.swatch.message {
+  border-color: #b86a1f;
+}
+
+/* Highlight the current step inside the active team only. */
+[data-step="0"] .is-active .share use,
+[data-step="2"] .is-active .intervene use {
   filter: drop-shadow(0 0 5px #007a6a78);
 }
-[data-step="1"] .inspect rect:last-of-type {
+[data-step="1"] .is-active .inspect rect:last-of-type {
   stroke: #8cd8c4;
   stroke-width: 4;
 }
-[data-step="0"] .share .route,
-[data-step="1"] .inspect .route,
-[data-step="2"] .instruction {
+[data-step="0"] .is-active .share .route,
+[data-step="1"] .is-active .inspect .route,
+[data-step="2"] .is-active .instruction {
   stroke-width: 3;
   stroke: var(--accent);
 }
+[data-step="0"] .is-active .share .message,
+[data-step="2"] .is-active .intervene .message,
+[data-handoff="on"] :is(.handoff, .handoff-v) .message,
+[data-final="on"] :is(.final, .final-v) .message {
+  stroke-width: 3;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .playing[data-step="0"] .share .route,
-  .playing[data-step="1"] .inspect .route,
-  .playing[data-step="2"] .instruction {
+  .playing[data-step="0"] .is-active .share :is(.route, .message),
+  .playing[data-step="1"] .is-active .inspect .route,
+  .playing[data-step="2"] .is-active .instruction,
+  .playing[data-step="2"] .is-active .intervene .message,
+  .playing[data-handoff="on"] :is(.handoff, .handoff-v) .message,
+  .playing[data-final="on"] :is(.final, .final-v) .message {
     stroke-dasharray: 6 6;
     animation: stream 1s linear infinite;
   }
@@ -646,8 +743,9 @@ h1 span {
   }
 }
 .demo-caption {
-  padding: 1.35rem 1.5rem 0;
-  min-height: 8rem;
+  /* Every caption fits on one line at this width, so no reserved height is needed;
+     narrower screens reserve room below so the Play bar never jumps. */
+  padding: 1.1rem 1.5rem 0;
 }
 .demo-caption .kicker {
   margin-bottom: 0.4rem;
@@ -1102,6 +1200,9 @@ footer a:not(.brand):hover {
 }
 
 @media (max-width: 68rem) {
+  #demo .drawing {
+    padding-inline: 0.5rem;
+  }
   :root {
     --gutter: 4vw;
   }
@@ -1121,7 +1222,6 @@ footer a:not(.brand):hover {
   .findings a + a {
     padding-left: 1.75rem;
   }
-  .method-grid,
   .transfer-grid {
     gap: 2.2rem;
   }
@@ -1144,6 +1244,27 @@ footer a:not(.brand):hover {
   }
   .table-wrap[tabindex] {
     padding-bottom: 0.7rem;
+  }
+}
+/* Below ~992px two full-size teams no longer fit legibly side by side: stack them. */
+@media (max-width: 62rem) {
+  .teams {
+    grid-template-columns: 1fr;
+    max-width: 27rem;
+    margin-inline: auto;
+  }
+  .handoff,
+  .final,
+  .message.edge {
+    display: none;
+  }
+  .handoff-v,
+  .final-v {
+    display: block;
+  }
+  /* Captions can wrap to two lines here; reserve room so the Play bar stays put. */
+  .demo-caption {
+    min-height: 6.75rem;
   }
 }
 @media (max-width: 56rem) {
@@ -1170,17 +1291,24 @@ footer a:not(.brand):hover {
   .findings a + a {
     padding-left: 1.25rem;
   }
-  .method-grid,
   .transfer-grid {
     grid-template-columns: 1fr;
     gap: 1.8rem;
   }
-  .method-grid .lead,
+  .method-intro .lead,
   .steps,
   .transfer-grid p {
     max-width: 68ch;
   }
-  .demo,
+  .steps {
+    display: block;
+  }
+  .steps li + li {
+    margin-top: 1.6rem;
+  }
+  .steps li:not(:last-child):after {
+    display: block;
+  }
   .topology {
     width: min(100%, 39rem);
     justify-self: center;
@@ -1391,6 +1519,12 @@ footer a:not(.brand):hover {
   }
 }
 @media (max-width: 34rem) {
+  .drawing .team-label {
+    font-size: 19px;
+  }
+  .drawing :is(.handoff-v, .final-v) .pill-text {
+    font-size: 21px;
+  }
   .mast-inner {
     gap: 0.5rem;
   }

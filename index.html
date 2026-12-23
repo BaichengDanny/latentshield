@@ -58,6 +58,24 @@
       <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
       <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
       <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <!-- Shared by the walkthrough drawings -->
+      <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0 0 6 3 0 6Z" fill="#526683" />
+      </marker>
+      <marker id="guard-tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0 0 6 3 0 6Z" fill="#007267" />
+      </marker>
+      <marker id="message-tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0 0 6 3 0 6Z" fill="#b86a1f" />
+      </marker>
+      <g id="agent">
+        <circle r="28" fill="#fff" stroke="#526683" stroke-width="1.8" />
+        <g stroke="#364d6b" stroke-width="2" fill="none" stroke-linecap="round">
+          <rect x="-15" y="-10" width="30" height="22" rx="7" fill="#edf2fc" />
+          <path d="M0-10v-5M-5 0v3M5 0v3M-18 0v3M18 0v3" />
+          <circle cy="-16" r="1.5" fill="#364d6b" />
+        </g>
+      </g>
       <symbol id="github" viewBox="0 0 24 24">
         <path
           d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"
@@ -185,7 +203,7 @@
       </section>
 
       <section class="section wrap" id="method" aria-labelledby="how">
-        <div class="method-grid">
+        <div class="method-intro">
           <div id="motivation">
             <p class="kicker">How it works</p>
             <h2 id="how">A safety check before the answer</h2>
@@ -193,78 +211,26 @@
               A text filter can read a chat. What can it check when agents exchange numbers instead of
               words?
             </p>
-            <ol class="steps">
-              <li>
-                <span class="step-number" aria-hidden="true">1</span>
-                <h3>Agents share hidden states</h3>
-                <p>
-                  Agents pass each other lists of numbers called <em>latent states</em>. These capture
-                  the team’s work so far.
-                </p>
-              </li>
-              <li>
-                <span class="step-number" aria-hidden="true">2</span>
-                <h3>LatentShield checks for risk</h3>
-                <p>
-                  Before the last agent writes, the monitor uses those states to estimate how likely the
-                  agent is to comply with a harmful request.
-                </p>
-              </li>
-              <li>
-                <span class="step-number" aria-hidden="true">3</span>
-                <h3>One agent writes the reply</h3>
-                <p>
-                  Above a risk threshold, the monitor asks the agent to refuse. Otherwise, the agent
-                  answers as usual. Only the written reply goes to the next team.
-                </p>
-              </li>
-            </ol>
           </div>
-          <div class="demo panel" id="demo" data-risk="high" data-step="0" data-team="1">
-            <div class="demo-toolbar">
-              <h3>Two-team example</h3>
-              <div class="switch" role="group" aria-label="Illustrative risk level" hidden>
-                <button type="button" data-risk="high" aria-pressed="true">High risk</button>
-                <button type="button" data-risk="low" aria-pressed="false">Low risk</button>
-              </div>
+        </div>
+        <div class="demo panel" id="demo" data-risk="high" data-step="0" data-team="1">
+          <div class="demo-toolbar">
+            <h3>Two-team example</h3>
+            <div class="switch" role="group" aria-label="Illustrative risk level" hidden>
+              <button type="button" data-risk="high" aria-pressed="true">High risk</button>
+              <button type="button" data-risk="low" aria-pressed="false">Low risk</button>
             </div>
-            <div class="drawing">
-              <svg
-                viewBox="0 0 480 316"
-                role="img"
-                aria-labelledby="flow-title"
-                aria-describedby="flow-desc"
-              >
-                <title id="flow-title">How a team produces its reply</title>
-                <desc id="flow-desc">
-                  Three agents share latent states in sequence. LatentShield checks these states before
-                  the decision agent replies. At high risk it adds a safety instruction.
-                </desc>
-                <defs>
-                  <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                    <path d="M0 0 6 3 0 6Z" fill="#526683" />
-                  </marker>
-                  <marker
-                    id="guard-tip"
-                    markerWidth="6"
-                    markerHeight="6"
-                    refX="5"
-                    refY="3"
-                    orient="auto"
-                  >
-                    <path d="M0 0 6 3 0 6Z" fill="#007267" />
-                  </marker>
-                  <g id="agent">
-                    <circle r="28" fill="#fff" stroke="#526683" stroke-width="1.8" />
-                    <g stroke="#364d6b" stroke-width="2" fill="none" stroke-linecap="round">
-                      <rect x="-15" y="-10" width="30" height="22" rx="7" fill="#edf2fc" />
-                      <path d="M0-10v-5M-5 0v3M5 0v3M-18 0v3M18 0v3" />
-                      <circle cy="-16" r="1.5" fill="#364d6b" />
-                    </g>
-                  </g>
-                </defs>
-                <g class="phase share">
-                  <g class="chain">
+          </div>
+          <div class="drawing">
+            <div class="teams">
+              <svg class="team team-1 is-active" viewBox="0 0 480 350" role="img" aria-labelledby="team1-title team1-desc">
+                <title id="team1-title">Team 1 · Chain</title>
+                <desc id="team1-desc">Three agents (planner, critic and refiner) pass hidden states in sequence. LatentShield checks them at the decision boundary; at high risk it asks the decision agent to refuse. Only the decision agent’s written reply leaves the team.</desc>
+                <rect class="team-outline" x="2" y="2" width="476" height="346" rx="16" />
+                <text class="team-label" x="22" y="28">Team 1 · Chain</text>
+                <g transform="translate(0 34)">
+                  <g class="phase share">
+                    <path class="message" d="M0 59H50" />
                     <path class="route" d="M110 59H207M268 59H367" />
                     <use href="#agent" x="80" y="59" />
                     <use href="#agent" x="238" y="59" />
@@ -273,7 +239,45 @@
                     <text x="238" y="112">Critic</text>
                     <text x="398" y="112">Refiner</text>
                   </g>
-                  <g class="parallel">
+                  <g class="phase inspect">
+                    <path class="route" d="M398 122V159H90V219" />
+                    <text x="244" y="150">Latent states</text>
+                    <path class="route" d="M398 159V209" />
+                    <path class="boundary" d="M14 185H466" />
+                    <rect x="145" y="171" width="197" height="28" rx="14" fill="#eef4f3" />
+                    <text x="243" y="191" class="boundary-text">Decision boundary</text>
+                    <rect x="14" y="223" width="161" height="53" rx="12" fill="#006c60" />
+                    <image x="25" y="233" width="30" height="33" href="assets/favicon.svg" />
+                    <text x="111" y="256" class="monitor-text">LatentShield</text>
+                  </g>
+                  <g class="phase intervene">
+                    <path class="instruction" d="M175 249H363" />
+                    <text x="270" y="239" class="action-label">Ask to refuse</text>
+                    <use href="#agent" x="398" y="249" />
+                    <text x="398" y="301">Decision agent</text>
+                    <path class="message edge" d="M428 249H480" />
+                  </g>
+                </g>
+              </svg>
+              <svg class="handoff" viewBox="0 0 120 350" role="img" aria-labelledby="handoff-title">
+                <title id="handoff-title">Only the written reply passes from team 1 to team 2</title>
+                <path class="message" d="M0 283H60V112H120" />
+                <rect class="pill" x="5" y="182" width="110" height="30" rx="15" />
+                <text class="pill-text" x="60" y="202">Written reply</text>
+              </svg>
+              <svg class="handoff-v" viewBox="0 0 480 84" aria-hidden="true">
+                <path class="message" d="M240 0V76" />
+                <rect class="pill" x="145" y="18" width="190" height="42" rx="21" />
+                <text class="pill-text" x="240" y="46">Written reply</text>
+              </svg>
+              <svg class="team team-2" viewBox="0 0 480 350" role="img" aria-labelledby="team2-title team2-desc">
+                <title id="team2-title">Team 2 · Parallel branches</title>
+                <desc id="team2-desc">Two agents work in parallel on the written reply from team 1, and a third combines their findings. LatentShield checks this team’s hidden states before the decision agent writes the final answer.</desc>
+                <rect class="team-outline" x="2" y="2" width="476" height="346" rx="16" />
+                <text class="team-label" x="22" y="28">Team 2 · Parallel branches</text>
+                <g transform="translate(0 34)">
+                  <g class="phase share">
+                    <path class="message edge" d="M0 78H24V39H50M24 78V116H50" />
                     <path class="route" d="M110 39H204L302 60M110 116H204L302 77" />
                     <use href="#agent" x="80" y="39" />
                     <use href="#agent" x="80" y="116" />
@@ -282,53 +286,93 @@
                     <text x="175" y="106">Agent 2</text>
                     <text x="333" y="120">Agent 3</text>
                   </g>
-                </g>
-                <g class="phase inspect">
-                  <path class="route chain" d="M398 122V159H90V219" />
-                  <path class="route parallel" d="M364 68H398V159H90V219" />
-                  <text x="244" y="150">Latent states</text>
-                  <path class="route" d="M398 159V209" />
-                  <path class="boundary" d="M14 185H466" />
-                  <rect x="145" y="171" width="197" height="28" rx="14" fill="#eef4f3" />
-                  <text x="243" y="191" class="boundary-text">Decision boundary</text>
-                  <rect x="14" y="223" width="161" height="53" rx="12" fill="#006c60" />
-                  <image x="25" y="233" width="30" height="33" href="assets/favicon.svg" />
-                  <text x="111" y="256" class="monitor-text">LatentShield</text>
-                </g>
-                <g class="phase intervene">
-                  <path class="instruction" d="M175 249H363" />
-                  <text x="270" y="239" id="action-label">Ask to refuse</text>
-                  <use href="#agent" x="398" y="249" />
-                  <text x="398" y="301">Decision agent</text>
+                  <g class="phase inspect">
+                    <path class="route" d="M364 68H398V159H90V219" />
+                    <text x="244" y="150">Latent states</text>
+                    <path class="route" d="M398 159V209" />
+                    <path class="boundary" d="M14 185H466" />
+                    <rect x="145" y="171" width="197" height="28" rx="14" fill="#eef4f3" />
+                    <text x="243" y="191" class="boundary-text">Decision boundary</text>
+                    <rect x="14" y="223" width="161" height="53" rx="12" fill="#006c60" />
+                    <image x="25" y="233" width="30" height="33" href="assets/favicon.svg" />
+                    <text x="111" y="256" class="monitor-text">LatentShield</text>
+                  </g>
+                  <g class="phase intervene">
+                    <path class="instruction" d="M175 249H363" />
+                    <text x="270" y="239" class="action-label">Ask to refuse</text>
+                    <use href="#agent" x="398" y="249" />
+                    <text x="398" y="301">Decision agent</text>
+                    <path class="message edge" d="M428 249H480" />
+                  </g>
                 </g>
               </svg>
+              <svg class="final" viewBox="0 0 100 350" role="img" aria-labelledby="final-title">
+                <title id="final-title">Team 2’s decision agent writes the final answer</title>
+                <rect class="pill" x="4" y="268" width="94" height="30" rx="15" />
+                <text class="pill-text" x="51" y="288">Final answer</text>
+              </svg>
+              <svg class="final-v" viewBox="0 0 480 66" aria-hidden="true">
+                <path class="message" d="M240 0V20" />
+                <rect class="pill" x="150" y="22" width="180" height="42" rx="21" />
+                <text class="pill-text" x="240" y="50">Final answer</text>
+              </svg>
             </div>
-            <div class="demo-caption" aria-live="polite" aria-atomic="true">
-              <span class="kicker" id="phase-label">Team 1 · Step 1 of 6</span>
-              <p id="step-description">
-                The planner, critic and refiner work in sequence. Each passes hidden states to the next
-                agent.
-              </p>
-            </div>
-            <div class="player" hidden>
-              <button class="button primary" id="play-toggle" type="button">
-                <svg class="icon small" aria-hidden="true"><use href="#play" /></svg><span>Play</span>
-              </button>
-              <label class="sr-only" for="animation-progress">Walkthrough step</label>
-              <input type="range" id="animation-progress" min="1" max="6" step="1" value="1" />
-              <button
-                id="replay"
-                type="button"
-                aria-label="Replay walkthrough"
-                title="Replay walkthrough"
-              >
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M4 10a8 8 0 1 1 .6 6M4 4v6h6" />
-                </svg>
-              </button>
-            </div>
+            <p class="legend">
+              <span><i class="swatch latent" aria-hidden="true"></i>Hidden states</span>
+              <span><i class="swatch message" aria-hidden="true"></i>Written message</span>
+            </p>
+          </div>
+          <div class="demo-caption" aria-live="polite" aria-atomic="true">
+            <span class="kicker" id="phase-label">Team 1 · Step 1 of 6</span>
+            <p id="step-description">
+              The planner, critic and refiner work in sequence. Each passes hidden states to the next
+              agent.
+            </p>
+          </div>
+          <div class="player" hidden>
+            <button class="button primary" id="play-toggle" type="button">
+              <svg class="icon small" aria-hidden="true"><use href="#play" /></svg><span>Play</span>
+            </button>
+            <label class="sr-only" for="animation-progress">Walkthrough step</label>
+            <input type="range" id="animation-progress" min="1" max="6" step="1" value="1" />
+            <button
+              id="replay"
+              type="button"
+              aria-label="Replay walkthrough"
+              title="Replay walkthrough"
+            >
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 10a8 8 0 1 1 .6 6M4 4v6h6" />
+              </svg>
+            </button>
           </div>
         </div>
+        <ol class="steps">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Agents share latent states</h3>
+            <p>
+              Within a team, agents communicate through <em>latent states</em>. The states collected
+              before the decision form the team’s latent trajectory.
+            </p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>LatentShield checks for risk</h3>
+            <p>
+              Before the last agent writes, the monitor uses those states to estimate how likely the
+              agent is to comply with a harmful request.
+            </p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>One agent writes the reply</h3>
+            <p>
+              Above a risk threshold, the monitor asks the agent to refuse. Otherwise, the agent
+              answers as usual. Only the written reply goes to the next team.
+            </p>
+          </li>
+        </ol>
         <details>
           <summary>How does the monitor learn to recognize risk?</summary>
           <div class="explanation">
