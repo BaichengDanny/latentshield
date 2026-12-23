@@ -1178,6 +1178,11 @@ sup {
   line-height: 0;
   padding-left: 0.08em;
 }
+/* The fallback glyph is short; enlarge it to match the digits. */
+.forall {
+  font-size: 1.3em;
+  font-weight: 800;
+}
 .affiliations {
   display: flex;
   gap: 0.3rem 1.3rem;
