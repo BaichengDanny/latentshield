@@ -54,7 +54,6 @@
         <rect x="8" y="8" width="13" height="13" rx="2" />
         <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
       </symbol>
-      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
       <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor" /></symbol>
       <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
       <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
@@ -691,28 +690,11 @@
         <div class="wrap credits">
           <section id="citation" aria-labelledby="cite-heading">
             <h2 id="cite-heading">Cite this work</h2>
-            <p class="citation-title">
-              LatentShield: Composable Latent <span>Multi-Agent</span> Systems with
-              <span>Decision-Boundary</span> Monitoring
-            </p>
-            <p class="note">
-              <strong>International Conference on Learning Representations (ICLR 2027)</strong><br />
-              <a href="https://arxiv.org/abs/2612.12681">arXiv:2612.12681</a> ·
-              <time datetime="2026-12-08">December 2026</time>
-            </p>
-            <div class="actions">
-              <button class="button primary" id="copy-citation" hidden>
-                <svg class="icon" aria-hidden="true"><use href="#copy" /></svg>Copy BibTeX
+            <div class="cite-box">
+              <button class="button" id="copy-citation" type="button" aria-label="Copy BibTeX" hidden>
+                <svg class="icon small" aria-hidden="true"><use href="#copy" /></svg><span>Copy</span>
               </button>
-              <a class="button" href="assets/latentshield.bib" download
-                ><svg class="icon" aria-hidden="true"><use href="#download" /></svg>Download .bib</a
-              >
-            </div>
-            <p id="copy-status" role="status"></p>
-            <details id="bib-details">
-              <summary>View BibTeX</summary>
-              <pre><code id="bibtex">
-@inproceedings{chen2027latentshield,
+              <pre><code id="bibtex">@inproceedings{chen2027latentshield,
   title = {{LatentShield}: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring},
   author = {Chen, Baicheng and Satheesh, Anirudh and Yuan, Lingzhi and Gjerstad, Drew and Mendez, Andrew and Gnanaraj, Ami Britti Antoni and Kang, Mingyu and Leinwand, Benjamin and Schoen, Andrew Adams and Huang, Furong},
   booktitle = {The Fifteenth International Conference on Learning Representations},
@@ -721,9 +703,9 @@
   archivePrefix = {arXiv},
   primaryClass = {cs.AI},
   url = {https://arxiv.org/abs/2612.12681}
-}
-</code></pre>
-            </details>
+}</code></pre>
+            </div>
+            <p id="copy-status" role="status"></p>
           </section>
         </div>
       </div>

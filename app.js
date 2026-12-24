@@ -352,20 +352,28 @@ function setupCitation() {
   const button = $("#copy-citation");
   const code = $("#bibtex");
   const status = $("#copy-status");
+  const label = button.querySelector("span");
+  let reset;
   button.hidden = false;
   button.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(code.textContent.trim());
+      label.textContent = "Copied";
+      status.className = "sr-only";
       status.textContent = "BibTeX copied.";
+      clearTimeout(reset);
+      reset = setTimeout(() => {
+        label.textContent = "Copy";
+        status.textContent = "";
+      }, 2000);
     } catch {
-      $("#bib-details").open = true;
       const range = document.createRange();
       range.selectNodeContents(code);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent =
-        "Citation selected. Use your browser’s Copy command or download the .bib file.";
+      status.className = "";
+      status.textContent = "Citation selected. Use your browser’s Copy command.";
     }
   });
 }

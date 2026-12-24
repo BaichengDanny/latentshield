@@ -26,5 +26,5 @@ The static page has no build step or runtime dependencies. All fonts, diagrams, 
 
 1. Tab to the skip link. Test navigation, the high and low risk settings, the walkthrough slider, and the expandable sections with the keyboard.
 2. On Qwen3-4B at p10, confirm a mean failure rate of 11.1% versus 17.4%. At p50, the comparison should change to 19.1% versus 17.4%, with a higher failure rate.
-3. Select the nine-agent topology. The rates should be 18.5% and 9.0%. Compare the citation text with the downloaded file.
-4. Check mobile reflow, increased text spacing, visible focus, reduced motion, and keyboard access to wide tables. With JavaScript disabled, check the main findings, paper links, videos, author list, and downloadable citation.
+3. Select the nine-agent topology. The rates should be 18.5% and 9.0%. Copy the citation and compare it with `assets/latentshield.bib`.
+4. Check mobile reflow, increased text spacing, visible focus, reduced motion, and keyboard access to wide tables. With JavaScript disabled, check the main findings, paper links, videos, author list, and citation text.

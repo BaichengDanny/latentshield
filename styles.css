@@ -408,8 +408,7 @@ h1 span {
   color: var(--ink);
   text-wrap: balance;
 }
-.subtitle span,
-.citation-title span {
+.subtitle span {
   white-space: nowrap;
 }
 .summary {
@@ -1142,9 +1141,6 @@ tr.ours {
 }
 
 /* Citation */
-#citation {
-  max-width: 52rem;
-}
 .credits h2 {
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   margin-bottom: 1.6rem;
@@ -1200,24 +1196,28 @@ sup {
   color: var(--muted);
   margin-top: 0.72rem;
 }
-.citation-title {
-  font-size: 1.2rem;
-  font-weight: 570;
-  letter-spacing: -0.018em;
-  line-height: 1.4;
-  color: var(--ink);
+.cite-box {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: white;
 }
-#citation .actions {
-  margin-block: 1.4rem;
+.cite-box .button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.95rem;
 }
-#citation summary {
-  padding-block: 0.9rem;
-  font-size: 1rem;
+/* Leaves room for the Copy button. */
+.cite-box pre {
+  padding: 1.4rem 8rem 1.4rem 1.5rem;
 }
 #copy-status:not(:empty) {
   font-weight: 600;
   color: var(--accent);
-  margin-bottom: 1rem;
+  margin-top: 1rem;
   font-size: 1rem;
 }
 pre {
@@ -1505,8 +1505,8 @@ footer a:not(.brand):hover {
   .lead {
     font-size: 1.1rem;
   }
-  .credits .actions {
-    justify-content: flex-start;
+  .cite-box pre {
+    padding: 4.25rem 1rem 1rem;
   }
   .chart-axis {
     margin-inline: 0;
