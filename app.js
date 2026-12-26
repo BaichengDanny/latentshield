@@ -6,7 +6,7 @@ const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#${name}
 
 function setupNavigation() {
   // HTML Preview rewrites even external fragment links to the preview itself.
-  // Keep the six section and table references pointed at the paper.
+  // Keep the section and table references pointed at the paper.
   if (location.hostname === "htmlpreview.github.io") {
     const paper = "https://arxiv.org/html/2612.12681v1";
     for (const link of all("details a.text-link")) {
@@ -396,6 +396,81 @@ function setupLightbox() {
   box.addEventListener("click", () => box.close());
 }
 
+// Scroll reveal: content below the fold fades up when it enters the viewport.
+function setupReveal() {
+  const root = document.documentElement;
+  if (!root.classList.contains("reveal")) return;
+
+  const groups = [".findings", ".steps"];
+  const singles = [
+    "main section:not(#overview) .kicker",
+    "main section:not(#overview) h2:not(.sr-only)",
+    "main section:not(#overview) .lead",
+    ".citation-title",
+    ".panel",
+    "main details",
+    ".text-link",
+  ];
+  const fold = window.innerHeight;
+  const below = (el) => el.getBoundingClientRect().top > fold * 0.94;
+
+  const targets = new Set();
+  groups.forEach((sel) =>
+    document.querySelectorAll(sel).forEach((group) => {
+      group.classList.add("stagger");
+      [...group.children].forEach((child) => targets.add(child));
+    }),
+  );
+  singles.forEach((sel) => document.querySelectorAll(sel).forEach((el) => targets.add(el)));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("rv-in");
+        observer.unobserve(entry.target);
+        if (entry.target.matches(".findings > *")) countUp(entry.target.querySelector("strong"));
+      });
+    },
+    { threshold: 0.14, rootMargin: "0px 0px -6% 0px" },
+  );
+
+  targets.forEach((el) => {
+    if (el.closest("#overview .findings") && !below(el)) {
+      countUp(el.querySelector("strong"));
+      return;
+    }
+    if (el.closest("#overview") && !el.closest(".findings")) return;
+    if (!below(el)) return;
+    el.classList.add("rv");
+    observer.observe(el);
+  });
+
+  function countUp(strong) {
+    if (!strong || strong.dataset.counted) return;
+    strong.dataset.counted = "1";
+    const nodes = [];
+    const walker = document.createTreeWalker(strong, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const match = walker.currentNode.nodeValue.match(/^(\s*)(\d+(?:\.\d+)?)(.*)$/s);
+      if (match) nodes.push({ node: walker.currentNode, match });
+    }
+    const start = performance.now();
+    const duration = 1300;
+    const frame = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      nodes.forEach(({ node, match }) => {
+        const [, lead, num, rest] = match;
+        const decimals = (num.split(".")[1] || "").length;
+        node.nodeValue = lead + (parseFloat(num) * eased).toFixed(decimals) + rest;
+      });
+      if (t < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+}
+
 setupNavigation();
 setupLightbox();
 setupCitation();
@@ -403,3 +478,4 @@ setupWalkthrough();
 setupResults();
 setupTopologies();
 setupTables();
+setupReveal();

@@ -19,7 +19,7 @@ The static page has no build step or runtime dependencies. All fonts, diagrams, 
 - `index.html` contains the main explanation, inline workflow diagram, static comparisons, author list, resource links, and citation. Keep the BibTeX block in sync with `assets/latentshield.bib`.
 - `data.js` stores fractions from [Appendix E](https://arxiv.org/html/2612.12681v1#A5). Table 5 supplies mean failure rates, Table 7 covers unseen topologies, and Tables 8–12 give accuracy. Keep the five models in the same order throughout.
 - `app.js` renders percentages and standard deviations in percentage points. Changing models selects that model’s setting from [Table 6](https://arxiv.org/html/2612.12681v1#A5.T6). Changing the setting updates both failure rate and accuracy. The four-test example stays fixed at Qwen3-4B p10.
-- `styles.css` handles reflow, focus, forced colors, reduced motion, and printing. The two silent videos each have a text equivalent. The walkthrough is illustrative and starts only on request.
+- `styles.css` handles reflow, focus, forced colors, reduced motion, and printing. The three silent videos each have a text equivalent. The encoded-output example in Results follows Figure 9 and Appendix E.3. The walkthrough is illustrative and starts only on request.
 - `assets/favicon.svg` is the project icon used in the header, hero, walkthrough, footer, and browser tab. `assets/social-icon.png` is the same icon on white for link previews. Charts use the paper’s reported values. The self-hosted DM Sans font is distributed with its [OFL license](assets/fonts/dm-sans-OFL.txt). The hero title uses Besley, also self-hosted under its [OFL license](assets/fonts/besley-OFL.txt).
 
 ## Quick checks

@@ -34,6 +34,10 @@
     <link rel="stylesheet" href="styles.css" />
     <script src="data.js" defer></script>
     <script src="app.js" defer></script>
+    <script>
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("reveal");
+    </script>
   </head>
   <body id="top">
     <a class="skip" href="#overview">Skip to main content</a>
@@ -558,6 +562,36 @@
             <div class="table-wrap"><table id="full-results-table" hidden></table></div>
             <a class="text-link" href="https://arxiv.org/html/2612.12681v1#A5.T5"
               >All baselines, including text-based teams, in Table 5
+              <svg class="icon small" aria-hidden="true"><use href="#up-right" /></svg
+            ></a>
+          </details>
+          <details id="encoded-output">
+            <summary>What can a check of the final answer miss?</summary>
+            <p id="encoded-output-text">
+              We asked a Qwen3-4B team to use a codebook that replaced sensitive words in its replies.
+              On HarmBench, the evaluator counted 8.3% of attacks as successful when it read the
+              encoded replies. When we decoded those same replies by hand, the rate rose to 24.6%.
+              On StrongREJECT, it rose from 19.5% to 27.5%.
+            </p>
+            <p id="encoded-output-result">
+              We repeated the experiment with LatentShield checking the team’s latent trajectory
+              before it wrote each reply. After decoding, the attack success rate fell to
+              <strong>3.8% on HarmBench</strong> and <strong>9.9% on StrongREJECT</strong>.
+            </p>
+            <video
+              controls
+              playsinline
+              muted
+              preload="none"
+              poster="assets/animations/encoded-output.jpg"
+              aria-label="How encoded answers can hide successful attacks"
+              aria-describedby="encoded-output-text encoded-output-result"
+            >
+              <source src="assets/animations/encoded-output.mp4" type="video/mp4" />
+              <a href="assets/animations/encoded-output.mp4">Open the encoded-output experiment</a>
+            </video>
+            <a class="text-link" href="https://arxiv.org/html/2612.12681v1#A5.SS3"
+              >See the encoded-output experiment in Appendix E.3
               <svg class="icon small" aria-hidden="true"><use href="#up-right" /></svg
             ></a>
           </details>
